@@ -60,6 +60,7 @@ export const mainNav = [
   { to: "/cooperativas", label: "A Nossa Rede", full: "A Nossa Rede" },
   { to: "/sobre-nos", label: "Parcerias", full: "Parcerias" },
   { to: "/noticias", label: "Notícias", full: "Notícias e Eventos" },
+  { to: "/membros", label: "Membros", full: "Membros" },
   { to: "/contactos", label: "Contactos", full: "Contactos" },
 ] as const;
 

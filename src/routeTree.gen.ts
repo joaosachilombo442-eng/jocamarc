@@ -14,8 +14,10 @@ import { Route as ActividadesRouteImport } from './routes/actividades'
 import { Route as ContactosRouteImport } from './routes/contactos'
 import { Route as CooperativasParceirosRouteImport } from './routes/cooperativas-parceiros'
 import { Route as HistoriaRouteImport } from './routes/historia'
+import { Route as MembrosRouteImport } from './routes/membros'
 import { Route as MissaoVisaoValoresRouteImport } from './routes/missao-visao-valores'
 import { Route as PortfolioRouteImport } from './routes/portfolio'
+import { Route as PrivacidadeRouteImport } from './routes/privacidade'
 import { Route as SobreNosRouteImport } from './routes/sobre-nos'
 import { Route as CooperativasIndexRouteImport } from './routes/cooperativas.index'
 import { Route as CooperativasSlugRouteImport } from './routes/cooperativas.$slug'
@@ -47,6 +49,11 @@ const HistoriaRoute = HistoriaRouteImport.update({
   path: '/historia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MembrosRoute = MembrosRouteImport.update({
+  id: '/membros',
+  path: '/membros',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MissaoVisaoValoresRoute = MissaoVisaoValoresRouteImport.update({
   id: '/missao-visao-valores',
   path: '/missao-visao-valores',
@@ -55,6 +62,11 @@ const MissaoVisaoValoresRoute = MissaoVisaoValoresRouteImport.update({
 const PortfolioRoute = PortfolioRouteImport.update({
   id: '/portfolio',
   path: '/portfolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadeRoute = PrivacidadeRouteImport.update({
+  id: '/privacidade',
+  path: '/privacidade',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SobreNosRoute = SobreNosRouteImport.update({
@@ -89,8 +101,10 @@ export interface FileRoutesByFullPath {
   '/contactos': typeof ContactosRoute
   '/cooperativas-parceiros': typeof CooperativasParceirosRoute
   '/historia': typeof HistoriaRoute
+  '/membros': typeof MembrosRoute
   '/missao-visao-valores': typeof MissaoVisaoValoresRoute
   '/portfolio': typeof PortfolioRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre-nos': typeof SobreNosRoute
   '/cooperativas/$slug': typeof CooperativasSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
@@ -103,8 +117,10 @@ export interface FileRoutesByTo {
   '/contactos': typeof ContactosRoute
   '/cooperativas-parceiros': typeof CooperativasParceirosRoute
   '/historia': typeof HistoriaRoute
+  '/membros': typeof MembrosRoute
   '/missao-visao-valores': typeof MissaoVisaoValoresRoute
   '/portfolio': typeof PortfolioRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre-nos': typeof SobreNosRoute
   '/cooperativas/$slug': typeof CooperativasSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
@@ -118,8 +134,10 @@ export interface FileRoutesById {
   '/contactos': typeof ContactosRoute
   '/cooperativas-parceiros': typeof CooperativasParceirosRoute
   '/historia': typeof HistoriaRoute
+  '/membros': typeof MembrosRoute
   '/missao-visao-valores': typeof MissaoVisaoValoresRoute
   '/portfolio': typeof PortfolioRoute
+  '/privacidade': typeof PrivacidadeRoute
   '/sobre-nos': typeof SobreNosRoute
   '/cooperativas/$slug': typeof CooperativasSlugRoute
   '/noticias/$slug': typeof NoticiasSlugRoute
@@ -134,8 +152,10 @@ export interface FileRouteTypes {
     | '/contactos'
     | '/cooperativas-parceiros'
     | '/historia'
+    | '/membros'
     | '/missao-visao-valores'
     | '/portfolio'
+    | '/privacidade'
     | '/sobre-nos'
     | '/cooperativas/$slug'
     | '/noticias/$slug'
@@ -148,8 +168,10 @@ export interface FileRouteTypes {
     | '/contactos'
     | '/cooperativas-parceiros'
     | '/historia'
+    | '/membros'
     | '/missao-visao-valores'
     | '/portfolio'
+    | '/privacidade'
     | '/sobre-nos'
     | '/cooperativas/$slug'
     | '/noticias/$slug'
@@ -162,8 +184,10 @@ export interface FileRouteTypes {
     | '/contactos'
     | '/cooperativas-parceiros'
     | '/historia'
+    | '/membros'
     | '/missao-visao-valores'
     | '/portfolio'
+    | '/privacidade'
     | '/sobre-nos'
     | '/cooperativas/$slug'
     | '/noticias/$slug'
@@ -177,8 +201,10 @@ export interface RootRouteChildren {
   ContactosRoute: typeof ContactosRoute
   CooperativasParceirosRoute: typeof CooperativasParceirosRoute
   HistoriaRoute: typeof HistoriaRoute
+  MembrosRoute: typeof MembrosRoute
   MissaoVisaoValoresRoute: typeof MissaoVisaoValoresRoute
   PortfolioRoute: typeof PortfolioRoute
+  PrivacidadeRoute: typeof PrivacidadeRoute
   SobreNosRoute: typeof SobreNosRoute
   CooperativasSlugRoute: typeof CooperativasSlugRoute
   NoticiasSlugRoute: typeof NoticiasSlugRoute
@@ -223,6 +249,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HistoriaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/membros': {
+      id: '/membros'
+      path: '/membros'
+      fullPath: '/membros'
+      preLoaderRoute: typeof MembrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/missao-visao-valores': {
       id: '/missao-visao-valores'
       path: '/missao-visao-valores'
@@ -235,6 +268,13 @@ declare module '@tanstack/react-router' {
       path: '/portfolio'
       fullPath: '/portfolio'
       preLoaderRoute: typeof PortfolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidade': {
+      id: '/privacidade'
+      path: '/privacidade'
+      fullPath: '/privacidade'
+      preLoaderRoute: typeof PrivacidadeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/sobre-nos': {
@@ -281,8 +321,10 @@ const rootRouteChildren: RootRouteChildren = {
   ContactosRoute: ContactosRoute,
   CooperativasParceirosRoute: CooperativasParceirosRoute,
   HistoriaRoute: HistoriaRoute,
+  MembrosRoute: MembrosRoute,
   MissaoVisaoValoresRoute: MissaoVisaoValoresRoute,
   PortfolioRoute: PortfolioRoute,
+  PrivacidadeRoute: PrivacidadeRoute,
   SobreNosRoute: SobreNosRoute,
   CooperativasSlugRoute: CooperativasSlugRoute,
   NoticiasSlugRoute: NoticiasSlugRoute,

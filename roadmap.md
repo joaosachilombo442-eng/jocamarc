@@ -1,5 +1,9 @@
 # Roadmap
 
+- [ ] Página Membros: navegação, candidaturas pendentes e newsletter independentes, gravação segura, privacidade e testes
+- [ ] Política de privacidade oficial — aguardando documento da associação
+- [ ] Envio de newsletter e confirmação de e-mail — aguardando domínio de envio verificado
+
 - [x] Audit cooperative logo files and explicit associations, correct loading, verify all 28 records, and deliver the audit report
 - [ ] Logos for Zango Saudável e Limpo, Zango Recicla and Jovens Sonhadores (CAJS) — missing from repository and supplied archive; awaiting files
 
