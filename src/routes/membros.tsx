@@ -13,7 +13,10 @@ export const Route = createFileRoute("/membros")({
     { property: "og:title", content: "Membros — AJOCAMARC" },
     { property: "og:description", content: "Faça parte do movimento: candidaturas, comunidade e newsletter da AJOCAMARC." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
-    { property: "og:image", content: photos.grupoRua.src }, { name: "twitter:image", content: photos.grupoRua.src },
+    ...(photos.grupoRua.src.startsWith("https://") ? [
+      { property: "og:image", content: photos.grupoRua.src },
+      { name: "twitter:image", content: photos.grupoRua.src },
+    ] : []),
   ] }),
   component: MembersPage,
 });

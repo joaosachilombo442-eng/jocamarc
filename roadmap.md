@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Página Membros: navegação, candidaturas pendentes e newsletter independentes, gravação segura, privacidade e testes
+- [x] Página Membros: navegação, candidaturas pendentes e newsletter independentes, gravação segura, informação provisória de privacidade e testes
 - [ ] Política de privacidade oficial — aguardando documento da associação
 - [ ] Envio de newsletter e confirmação de e-mail — aguardando domínio de envio verificado
 
@@ -12,6 +12,6 @@
 - [x] Cooperativas Integradas page: 8 cooperatives, logos, search, location filter, detail pages
 - [x] Notícias e Eventos: two requested news items (awaiting text) + events flyer gallery
 - [x] Fiscal identification in the footer
-- [ ] Admin panel (needs Lovable Cloud + the e-mail of the first administrator) — waiting on user go-ahead
+- [ ] Admin panel (Lovable Cloud ligado; falta autorização e identidade do primeiro administrador) — waiting on user go-ahead
 - [ ] Text, date and photo of the two news items — waiting on user
 - [ ] Remaining event flyers, awareness-activity photo, e-mail and opening hours — waiting on user

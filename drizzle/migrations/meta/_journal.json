@@ -8,6 +8,13 @@
       "when": 1796383486178,
       "tag": "0000_member_applications_and_newsletter",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796495235386,
+      "tag": "0001_restrict_member_forms_grants",
+      "breakpoints": true
     }
   ]
 }

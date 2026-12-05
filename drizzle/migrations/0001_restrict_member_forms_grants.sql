@@ -1,0 +1,2 @@
+REVOKE ALL ON public.member_applications, public.newsletter_subscriptions, public.member_form_rate_limits FROM PUBLIC, anon, authenticated;
+GRANT ALL ON public.member_applications, public.newsletter_subscriptions, public.member_form_rate_limits TO service_role;
