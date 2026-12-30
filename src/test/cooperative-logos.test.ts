@@ -17,6 +17,9 @@ import asset13 from "@/assets/cooperativas/muzalana-recicla.webp.asset.json";
 import asset14 from "@/assets/cooperativas/salv.webp.asset.json";
 import asset15 from "@/assets/cooperativas/logo-emblema-jft.webp.asset.json";
 import asset16 from "@/assets/cooperativas/mama-super-limpinha.webp.asset.json";
+import asset17 from "@/assets/cooperativas/esperanca-da-juventude.png.asset.json";
+import asset18 from "@/assets/cooperativas/jovens-sonhadores.jpeg.asset.json";
+import asset19 from "@/assets/cooperativas/mama-super-limpinha-2026-12-23.png.asset.json";
 
 describe("Explicit cooperative logo identity", () => {
   it("caridade-cd uses ccaac.webp", () => {
@@ -149,11 +152,25 @@ describe("Explicit cooperative logo identity", () => {
   });
   it("mama-super-limpinha uses mama-super-limpinha.webp", () => {
     const coop = cooperatives.find((c) => c.slug === "mama-super-limpinha");
-    expect(asset16.original_filename).toBe("mama-super-limpinha.webp");
-    expect(asset16.content_type).toBe("image/webp");
-    expect(coop?.logo?.src).toBe(asset16.url);
-    expect(coop?.logo?.width).toBe(720);
-    expect(coop?.logo?.height).toBe(970);
+    expect(asset19.original_filename).toBe("mama-super-limpinha-2026-12-23.png");
+    expect(asset19.content_type).toBe("image/png");
+    expect(coop?.logo?.src).toBe(asset19.url);
+    expect(coop?.logo?.width).toBe(340);
+    expect(coop?.logo?.height).toBe(448);
+  });
+  it("esperanca-da-juventude uses its supplied sanitation cooperative logo", () => {
+    const coop = cooperatives.find((c) => c.slug === "esperanca-da-juventude");
+    expect(asset17.original_filename).toBe("esperanca-da-juventude.png");
+    expect(coop?.logo?.src).toBe(asset17.url);
+    expect(coop?.logo?.width).toBe(253);
+    expect(coop?.logo?.height).toBe(304);
+  });
+  it("jovens-sonhadores uses its supplied CAJS logo", () => {
+    const coop = cooperatives.find((c) => c.slug === "jovens-sonhadores");
+    expect(asset18.original_filename).toBe("jovens-sonhadores.jpeg");
+    expect(coop?.logo?.src).toBe(asset18.url);
+    expect(coop?.logo?.width).toBe(1600);
+    expect(coop?.logo?.height).toBe(1131);
   });
   it("zango-saudavel-e-limpo has no substitute logo while its file is missing", () => {
     const coop = cooperatives.find((c) => c.slug === "zango-saudavel-e-limpo");
@@ -165,17 +182,16 @@ describe("Explicit cooperative logo identity", () => {
     expect(coop).toBeDefined();
     expect(coop?.logo).toBeNull();
   });
-  it("jovens-sonhadores has no substitute logo while its file is missing", () => {
-    const coop = cooperatives.find((c) => c.slug === "jovens-sonhadores");
-    expect(coop).toBeDefined();
-    expect(coop?.logo).toBeNull();
-  });
-  it("keeps 28 unique records, 25 unique logos and exactly three missing logos", () => {
-    expect(cooperatives).toHaveLength(28);
-    expect(new Set(cooperatives.map((c) => c.id)).size).toBe(28);
-    expect(new Set(cooperatives.map((c) => c.slug)).size).toBe(28);
+  it("keeps 41 unique records, 27 unique logos and exactly two missing logos", () => {
+    expect(cooperatives).toHaveLength(41);
+    expect(new Set(cooperatives.map((c) => c.id)).size).toBe(41);
+    expect(new Set(cooperatives.map((c) => c.slug)).size).toBe(41);
     const logos = cooperatives.flatMap((c) => c.logo ? [c.logo.src] : []);
-    expect(logos).toHaveLength(25);
-    expect(new Set(logos).size).toBe(25);
+    expect(logos).toHaveLength(27);
+    expect(new Set(logos).size).toBe(27);
+    expect(cooperatives.filter((c) => c.logo === null).map((c) => c.slug).sort()).toEqual([
+      "zango-recicla",
+      "zango-saudavel-e-limpo",
+    ]);
   });
 });

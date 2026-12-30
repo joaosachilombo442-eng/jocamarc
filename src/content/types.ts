@@ -114,7 +114,9 @@ export type Cooperative = {
   members: { total: number; men: number | null; women: number | null } | null;
   ageRange: string | null;
   materials: string[];
+  services: string[];
   phones: { display: string; tel: string }[];
+  email: string | null;
   nif: string | null;
   logo: CooperativeLogo | null;
   description: string | null;

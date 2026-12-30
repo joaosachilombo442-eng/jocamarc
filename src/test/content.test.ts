@@ -189,7 +189,7 @@ describe("Official mission, vision and values", () => {
 describe("Cooperativas integradas", () => {
   it("preserves the eight original cooperatives with their supplied logos", async () => {
     const coops = await listCooperatives();
-    expect(coops).toHaveLength(28);
+    expect(coops).toHaveLength(41);
     const original = coops.slice(0, 8);
     const logos = new Set(Object.values(cooperativeLogos).map((l) => l.src));
     expect(original.every((c) => c.logo !== null && logos.has(c.logo.src))).toBe(true);
@@ -216,6 +216,32 @@ describe("Cooperativas integradas", () => {
     expect(c?.materials).toEqual(["Plástico", "Papel", "Papelão", "Garrafas", "Alumínio"]);
   });
 
+  it("Jovens Sonhadores carries the supplied location, contacts, materials and services", async () => {
+    const c = await getCooperativeBySlug("jovens-sonhadores");
+    expect(c?.location).toBe(
+      "Província do Icolo e Bengo, Município do Sequele, Comuna da Funda, Bairro Camicuto-1, ao lado da Igreja Adventista do Sétimo Dia",
+    );
+    expect(c?.president).toBe("Fernando Tchiquete Huambo");
+    expect(c?.phones.map((p) => p.display)).toEqual(["943 697 681", "950 087 522"]);
+    expect(c?.email).toBe("ftchiquetehuambo@gmail.com");
+    expect(c?.materials).toEqual(["Plásticos", "Ferros", "Alumínio", "Vidros", "Roupas", "Sapatos velhos"]);
+    expect(c?.services).toContain("Mobilização sobre a mau reposição dos resíduos sólidos");
+  });
+
+  it("Mamã Super Limpinha carries the supplied location, contacts and services", async () => {
+    const c = await getCooperativeBySlug("mama-super-limpo");
+    expect(c?.location).toBe("Cazenga, Luanda");
+    expect(c?.phones.map((p) => p.display)).toEqual(["932 086 021", "957 832 126"]);
+    expect(c?.services).toEqual([
+      "Recolha porta a porta",
+      "Varredura",
+      "Valorização de resíduos",
+      "Venda de resíduos",
+      "Jardinagem",
+      "Pintura de lancis",
+    ]);
+  });
+
   it("the other six cooperatives have no invented president, members, location or contacts", async () => {
     const coops = await listCooperatives();
     const others = coops.slice(0, 8).filter((c) => !["mbongo-paxi", "dilangangu-kuanzambi"].includes(c.slug));
@@ -235,7 +261,12 @@ describe("Cooperativas integradas", () => {
     expect((await listCooperatives({ q: "CSBN" })).map((c) => c.slug)).toEqual(["nakulima"]);
     expect((await listCooperatives({ location: "Cacuaco, Luanda" })).map((c) => c.slug)).toEqual(["mbongo-paxi"]);
     expect(await listCooperatives({ location: PENDING_LOCATION })).toHaveLength(26);
-    expect(await listCooperativeLocations()).toEqual(["Cacuaco, Luanda", "Luanda, Angola"]);
+    expect(await listCooperativeLocations()).toEqual([
+      "Cacuaco, Luanda",
+      "Cazenga, Luanda",
+      "Luanda, Angola",
+      "Província do Icolo e Bengo, Município do Sequele, Comuna da Funda, Bairro Camicuto-1, ao lado da Igreja Adventista do Sétimo Dia",
+    ]);
   });
 });
 

@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useSuspenseQuery } from "@tanstack/react-query";
-import { ArrowLeft, Phone } from "lucide-react";
+import { ArrowLeft, Mail, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { CooperativeLogo } from "@/components/site/CooperativeCard";
@@ -116,6 +116,18 @@ function CooperativePage() {
                 ) : null
               }
             />
+            <Field
+              label="Serviços"
+              value={
+                coop.services.length > 0 ? (
+                  <ul className="list-inside list-disc space-y-1">
+                    {coop.services.map((service) => (
+                      <li key={service}>{service}</li>
+                    ))}
+                  </ul>
+                ) : null
+              }
+            />
             {coop.nif && <Field label="NIF" value={coop.nif} />}
           </dl>
         </div>
@@ -137,6 +149,13 @@ function CooperativePage() {
               </ul>
             ) : (
               <p className="mt-3 text-sm text-muted-foreground">Contacto: A confirmar</p>
+            )}
+            {coop.email && (
+              <Button asChild variant="outline-brand" className="mt-3 w-full justify-start">
+                <a href={`mailto:${coop.email}`}>
+                  <Mail /> {coop.email}
+                </a>
+              </Button>
             )}
           </div>
 

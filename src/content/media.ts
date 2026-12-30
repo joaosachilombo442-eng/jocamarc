@@ -48,6 +48,9 @@ import logoJurdsp from "@/assets/cooperativas/jurdsp.webp.asset.json";
 import logoLogoEmblemaJft from "@/assets/cooperativas/logo-emblema-jft.webp.asset.json";
 import logoLogoNif5001653008 from "@/assets/cooperativas/logo-nif-5001653008.webp.asset.json";
 import logoMamaSuperLimpinha from "@/assets/cooperativas/mama-super-limpinha.webp.asset.json";
+import logoMamaSuperLimpinhaAtual from "@/assets/cooperativas/mama-super-limpinha-2026-12-23.png.asset.json";
+import logoEsperancaJuventude from "@/assets/cooperativas/esperanca-da-juventude.png.asset.json";
+import logoJovensSonhadores from "@/assets/cooperativas/jovens-sonhadores.jpeg.asset.json";
 import logoMuzalanaRecicla from "@/assets/cooperativas/muzalana-recicla.webp.asset.json";
 import logoNuxima from "@/assets/cooperativas/nuxima.webp.asset.json";
 import logoSalv from "@/assets/cooperativas/salv.webp.asset.json";
@@ -286,6 +289,9 @@ export const cooperativeLogos = {
   emblemaJft: logo(logoLogoEmblemaJft, "J.T. — Comércio e Prestação de Serviços / João Tomás", 714, 1599),
   nif5001653008: logo(logoLogoNif5001653008, "Ambiental Lunguzo", 1599, 1131),
   mamaSuperLimpinha: logo(logoMamaSuperLimpinha, "Mamá Super Limpinha", 720, 970),
+  mamaSuperLimpinhaAtual: logo(logoMamaSuperLimpinhaAtual, "Mamã Super Limpinha", 340, 448),
+  esperancaJuventude: logo(logoEsperancaJuventude, "Esperança da Juventude", 253, 304),
+  jovensSonhadores: logo(logoJovensSonhadores, "Jovens Sonhadores", 1600, 1131),
   muzalanaRecicla: logo(logoMuzalanaRecicla, "Muzalana Recicla", 1599, 867),
   nuxima: logo(logoNuxima, "Muxima Saudável e Limpo", 1599, 867),
   salv: logo(logoSalv, "SALV", 720, 1392),
