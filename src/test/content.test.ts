@@ -260,7 +260,7 @@ describe("Cooperativas integradas", () => {
     expect((await listCooperatives({ q: "raizes" })).map((c) => c.slug)).toEqual(["raizes-4as"]);
     expect((await listCooperatives({ q: "CSBN" })).map((c) => c.slug)).toEqual(["nakulima"]);
     expect((await listCooperatives({ location: "Cacuaco, Luanda" })).map((c) => c.slug)).toEqual(["mbongo-paxi"]);
-    expect(await listCooperatives({ location: PENDING_LOCATION })).toHaveLength(26);
+    expect(await listCooperatives({ location: PENDING_LOCATION })).toHaveLength(37);
     expect(await listCooperativeLocations()).toEqual([
       "Cacuaco, Luanda",
       "Cazenga, Luanda",

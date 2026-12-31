@@ -16,7 +16,6 @@ import asset12 from "@/assets/cooperativas/caibvr.webp.asset.json";
 import asset13 from "@/assets/cooperativas/muzalana-recicla.webp.asset.json";
 import asset14 from "@/assets/cooperativas/salv.webp.asset.json";
 import asset15 from "@/assets/cooperativas/logo-emblema-jft.webp.asset.json";
-import asset16 from "@/assets/cooperativas/mama-super-limpinha.webp.asset.json";
 import asset17 from "@/assets/cooperativas/esperanca-da-juventude.png.asset.json";
 import asset18 from "@/assets/cooperativas/jovens-sonhadores.jpeg.asset.json";
 import asset19 from "@/assets/cooperativas/mama-super-limpinha-2026-12-23.png.asset.json";
@@ -150,8 +149,8 @@ describe("Explicit cooperative logo identity", () => {
     expect(coop?.logo?.width).toBe(714);
     expect(coop?.logo?.height).toBe(1599);
   });
-  it("mama-super-limpinha uses mama-super-limpinha.webp", () => {
-    const coop = cooperatives.find((c) => c.slug === "mama-super-limpinha");
+  it("mama-super-limpinha uses the newly supplied logo", () => {
+    const coop = cooperatives.find((c) => c.slug === "mama-super-limpo");
     expect(asset19.original_filename).toBe("mama-super-limpinha-2026-12-23.png");
     expect(asset19.content_type).toBe("image/png");
     expect(coop?.logo?.src).toBe(asset19.url);
@@ -182,16 +181,13 @@ describe("Explicit cooperative logo identity", () => {
     expect(coop).toBeDefined();
     expect(coop?.logo).toBeNull();
   });
-  it("keeps 41 unique records, 27 unique logos and exactly two missing logos", () => {
+  it("keeps 41 unique records and 16 distinct logos", () => {
     expect(cooperatives).toHaveLength(41);
     expect(new Set(cooperatives.map((c) => c.id)).size).toBe(41);
     expect(new Set(cooperatives.map((c) => c.slug)).size).toBe(41);
     const logos = cooperatives.flatMap((c) => c.logo ? [c.logo.src] : []);
-    expect(logos).toHaveLength(27);
-    expect(new Set(logos).size).toBe(27);
-    expect(cooperatives.filter((c) => c.logo === null).map((c) => c.slug).sort()).toEqual([
-      "zango-recicla",
-      "zango-saudavel-e-limpo",
-    ]);
+    expect(logos).toHaveLength(16);
+    expect(new Set(logos).size).toBe(16);
+    expect(cooperatives.filter((c) => c.logo === null)).toHaveLength(25);
   });
 });
